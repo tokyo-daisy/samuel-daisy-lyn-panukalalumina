@@ -1,6 +1,6 @@
 # PanukalaLumina: Activity Proposal Approval
 
-**Developer:** Daisy Lyn Samuel (BSIT-3A) · **Users:** Org officer, Adviser, Student affairs, Dean
+**Developer:** Daisy Lyn Samuel (BSIT-3A) · **Users:** Org officer, Adviser, Student affairs, Dean  
 **Final pull request deadline:** Friday, December 4
 
 ---
@@ -23,7 +23,7 @@ To develop an online approval chain with each signatory acting in order.
 - Key feature: a proposal moves through adviser, student affairs and dean in that fixed order. A return at any level sends it back to the officer, and the officer sees which desk it is on
 - Search or filter on the main list, with pagination once records pass 20
 
-**Main CRUD resources (minimum):** Organizations, Proposals, Approvals
+**Main CRUD resources (minimum):** Organizations, Proposals, Approvals  
 **Key feature beyond CRUD:** A proposal moves through adviser, student affairs and dean in that fixed order. A return at any level sends it back to the officer, and the officer sees which desk it is on
 
 ## Who can do what
