@@ -1,0 +1,19 @@
+COMPLETE ENDPOINT LIST – PANUKALALUMINA API
+
++----+--------+------------------------------------------------------+--------------------------------+----------------------------------+
+| #  | Method | Endpoint                                             | Purpose                        | Access                           |
++----+--------+------------------------------------------------------+--------------------------------+----------------------------------+
+| 1  | GET    | /health.php                                          | Check API/database             | Public                           |
+| 2  | POST   | /auth.php                                            | Login                          | Public                           |
+| 3  | GET    | /organizations.php                                   | List organizations             | Logged in                        |
+| 4  | POST   | /organizations.php                                   | Create organization            | Adviser, Student Affairs, Dean   |
+| 5  | PUT    | /organizations.php?id=1                              | Update organization            | Adviser, Student Affairs, Dean   |
+| 6  | DELETE | /organizations.php?id=1                              | Delete organization            | Adviser, Student Affairs, Dean   |
+| 7  | GET    | /proposals.php                                       | List proposals                 | Logged in                        |
+| 8  | POST   | /proposals.php                                       | Create proposal draft          | Org Officer                      |
+| 9  | PUT    | /proposals.php?id=1                                  | Edit draft/returned proposal   | Owner                            |
+| 10 | DELETE | /proposals.php?id=1                                  | Delete draft/returned proposal | Owner                            |
+| 11 | POST   | /proposals.php?id=1&action=submit                    | Submit proposal                | Owner                            |
+| 12 | POST   | /proposals.php?id=1&action=decision                  | Approve or return proposal     | Approvers                        |
+| 13 | GET    | /approvals.php                                       | View approval history          | Logged in                        |
++----+--------+------------------------------------------------------+--------------------------------+----------------------------------+
