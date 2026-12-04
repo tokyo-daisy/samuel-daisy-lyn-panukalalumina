@@ -12,36 +12,11 @@ const emptyProposal = {
   budget: '',
 }
 
-const colors = {
-  green: '#176B50',
-  dark: '#164B3A',
-  light: '#EAF5EF',
-  background: '#F5F8F6',
-  text: '#24352D',
-  muted: '#718078',
-  border: '#E1E9E4',
-}
-
-const inputStyle = {
-  width: '100%',
-  boxSizing: 'border-box',
-  padding: '12px',
-  marginTop: '6px',
-  marginBottom: '16px',
-  border: `1px solid ${colors.border}`,
-  borderRadius: '8px',
-  font: 'inherit',
-  background: '#FFFFFF',
-}
-
-const buttonStyle = {
-  border: 'none',
-  borderRadius: '8px',
-  padding: '11px 18px',
-  background: colors.green,
-  color: '#FFFFFF',
-  fontWeight: '600',
-  cursor: 'pointer',
+const roleName = {
+  org_officer: 'Organization Officer',
+  adviser: 'Adviser',
+  student_affairs: 'Student Affairs',
+  dean: 'Dean',
 }
 
 export default function App() {
@@ -161,404 +136,342 @@ export default function App() {
     setSuccess('')
   }
 
-  function statusStyle(status) {
-    const styles = {
-      draft: { background: '#EDF0F2', color: '#56636B' },
-      pending: { background: '#FFF3D9', color: '#95620A' },
-      returned: { background: '#FCE8E8', color: '#B42318' },
-      approved: { background: '#E1F5E9', color: '#167044' },
-    }
-
-    return {
-      display: 'inline-block',
-      padding: '5px 11px',
-      borderRadius: '20px',
-      fontSize: '12px',
-      fontWeight: '700',
-      textTransform: 'uppercase',
-      ...styles[status],
-    }
+  function updateProposal(field, value) {
+    setNewProposal((previous) => ({
+      ...previous,
+      [field]: value,
+    }))
   }
 
-  const cardStyle = {
-    background: '#FFFFFF',
-    border: `1px solid ${colors.border}`,
-    borderRadius: '12px',
-    padding: '22px',
-    marginBottom: '16px',
-  }
-
-  const labelStyle = {
-    display: 'block',
-    fontWeight: '600',
-    fontSize: '14px',
-    color: colors.text,
-  }
-
-  const roleName = {
-    org_officer: 'Organization Officer',
-    adviser: 'Adviser',
-    student_affairs: 'Student Affairs',
-    dean: 'Dean',
+  function statusClass(status) {
+    return `status-badge status-${status || 'draft'}`
   }
 
   return (
-    <main style={{
-      minHeight: '100vh',
-      background: colors.background,
-      color: colors.text,
-      fontFamily: 'Arial, sans-serif',
-    }}>
-
+    <main className="app">
       {isStaging && (
-        <div style={{
-          background: '#FFF1C7',
-          color: '#795500',
-          textAlign: 'center',
-          padding: '9px',
-          fontSize: '13px',
-          fontWeight: 'bold',
-        }}>
+        <div className="staging-banner">
           STAGING: Development Version
         </div>
       )}
 
-      <header style={{
-        background: colors.dark,
-        color: '#FFFFFF',
-        padding: '22px 6%',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '12px',
-      }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: '25px' }}>
-            PanukalaLumina
-          </h1>
-          <p style={{ margin: '5px 0 0', color: '#D5E9DE', fontSize: '13px' }}>
-            Activity Proposal Approval System
-          </p>
+      <header className="app-header">
+        <div className="brand">
+          <div className="brand-icon">PL</div>
+          <div>
+            <h1>PanukalaLumina</h1>
+            <p>Activity Proposal Approval System</p>
+          </div>
         </div>
 
         {user && (
-          <button onClick={logout} style={{
-            ...buttonStyle,
-            background: '#FFFFFF',
-            color: colors.dark,
-          }}>
+          <button className="button button-light" onClick={logout}>
             Logout
           </button>
         )}
       </header>
 
-      <div style={{
-        maxWidth: '960px',
-        margin: '35px auto',
-        padding: '0 18px',
-      }}>
-
+      <div className="page-container">
         {error && (
-          <div style={{
-            ...cardStyle,
-            color: '#B42318',
-            background: '#FCE8E8',
-            padding: '13px',
-          }}>
-            ⚠ {error}
+          <div className="alert alert-error">
+            <span>⚠</span>
+            <span>{error}</span>
           </div>
         )}
 
         {success && (
-          <div style={{
-            ...cardStyle,
-            color: '#167044',
-            background: '#E1F5E9',
-            padding: '13px',
-          }}>
-            ✓ {success}
+          <div className="alert alert-success">
+            <span>✓</span>
+            <span>{success}</span>
           </div>
         )}
 
         {user ? (
           <>
-            <div style={cardStyle}>
-              <p style={{ color: colors.muted, margin: '0 0 6px' }}>
-                Welcome back!
-              </p>
+            <section className="welcome-card">
+              <div>
+                <p className="eyebrow">YOUR DASHBOARD</p>
+                <h2>Welcome back, {user.full_name}!</h2>
+                <p className="welcome-description">
+                  Manage and monitor your activity proposals.
+                </p>
+              </div>
 
-              <h2 style={{ margin: '0 0 8px' }}>
-                {user.full_name}
-              </h2>
-
-              <span style={statusStyle('approved')}>
+              <span className="role-badge">
                 {roleName[user.role] || user.role}
               </span>
-            </div>
+            </section>
 
             {user.role === 'org_officer' && (
-              <section style={cardStyle}>
-                <h2 style={{ marginTop: 0 }}>Create New Proposal</h2>
-                <p style={{ color: colors.muted, fontSize: '14px' }}>
-                  Fill in the details of your proposed activity.
-                </p>
+              <section className="panel">
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">GET STARTED</p>
+                    <h2>Create New Proposal</h2>
+                    <p>Fill in the details of your proposed activity.</p>
+                  </div>
+                  <span className="heading-icon">＋</span>
+                </div>
 
-                <form onSubmit={createProposal}>
-                  <label style={labelStyle}>Activity Title</label>
-                  <input
-                    style={inputStyle}
-                    value={newProposal.title}
-                    onChange={(e) => setNewProposal({
-                      ...newProposal,
-                      title: e.target.value,
-                    })}
-                    placeholder="Enter activity title"
-                    required
-                  />
+                <form onSubmit={createProposal} className="proposal-form">
+                  <div className="form-grid">
+                    <div className="form-field full-width">
+                      <label htmlFor="title">Activity Title</label>
+                      <input
+                        id="title"
+                        value={newProposal.title}
+                        onChange={(e) => updateProposal('title', e.target.value)}
+                        placeholder="Enter activity title"
+                        required
+                      />
+                    </div>
 
-                  <label style={labelStyle}>Description</label>
-                  <textarea
-                    style={inputStyle}
-                    value={newProposal.description}
-                    onChange={(e) => setNewProposal({
-                      ...newProposal,
-                      description: e.target.value,
-                    })}
-                    placeholder="Describe the proposed activity"
-                    rows="4"
-                    required
-                  />
+                    <div className="form-field full-width">
+                      <label htmlFor="description">Description</label>
+                      <textarea
+                        id="description"
+                        value={newProposal.description}
+                        onChange={(e) => updateProposal('description', e.target.value)}
+                        placeholder="Describe the proposed activity"
+                        rows="4"
+                        required
+                      />
+                    </div>
 
-                  <label style={labelStyle}>Activity Date</label>
-                  <input
-                    style={inputStyle}
-                    type="date"
-                    value={newProposal.activity_date}
-                    onChange={(e) => setNewProposal({
-                      ...newProposal,
-                      activity_date: e.target.value,
-                    })}
-                    required
-                  />
+                    <div className="form-field">
+                      <label htmlFor="activity-date">Activity Date</label>
+                      <input
+                        id="activity-date"
+                        type="date"
+                        value={newProposal.activity_date}
+                        onChange={(e) => updateProposal('activity_date', e.target.value)}
+                        required
+                      />
+                    </div>
 
-                  <label style={labelStyle}>Venue</label>
-                  <input
-                    style={inputStyle}
-                    value={newProposal.venue}
-                    onChange={(e) => setNewProposal({
-                      ...newProposal,
-                      venue: e.target.value,
-                    })}
-                    placeholder="Enter venue"
-                    required
-                  />
+                    <div className="form-field">
+                      <label htmlFor="venue">Venue</label>
+                      <input
+                        id="venue"
+                        value={newProposal.venue}
+                        onChange={(e) => updateProposal('venue', e.target.value)}
+                        placeholder="Enter venue"
+                        required
+                      />
+                    </div>
 
-                  <label style={labelStyle}>Budget (₱)</label>
-                  <input
-                    style={inputStyle}
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={newProposal.budget}
-                    onChange={(e) => setNewProposal({
-                      ...newProposal,
-                      budget: e.target.value,
-                    })}
-                    placeholder="Enter proposed budget"
-                  />
+                    <div className="form-field">
+                      <label htmlFor="budget">Budget (₱)</label>
+                      <input
+                        id="budget"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={newProposal.budget}
+                        onChange={(e) => updateProposal('budget', e.target.value)}
+                        placeholder="Enter proposed budget"
+                      />
+                    </div>
+                  </div>
 
-                  <button type="submit" disabled={saving} style={buttonStyle}>
-                    {saving ? 'Saving...' : 'Save as Draft'}
-                  </button>
+                  <div className="form-actions">
+                    <button
+                      type="submit"
+                      className="button button-primary"
+                      disabled={saving}
+                    >
+                      {saving ? 'Saving...' : 'Save as Draft'}
+                    </button>
+                  </div>
                 </form>
               </section>
             )}
 
-            <section>
-              <div style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '10px',
-                marginBottom: '16px',
-              }}>
+            <section className="proposals-section">
+              <div className="section-heading proposals-heading">
                 <div>
-                  <h2 style={{ margin: 0 }}>
+                  <p className="eyebrow">ACTIVITY MANAGEMENT</p>
+                  <h2>
                     {user.role === 'org_officer'
                       ? 'My Proposals'
                       : 'Pending Reviews'}
                   </h2>
-                  <p style={{ color: colors.muted, fontSize: '14px' }}>
-                    Manage and monitor activity proposals.
-                  </p>
+                  <p>View proposal details and approval progress.</p>
                 </div>
 
-                <span style={{
-                  background: colors.light,
-                  color: colors.green,
-                  padding: '8px 13px',
-                  borderRadius: '20px',
-                  fontWeight: 'bold',
-                  fontSize: '13px',
-                }}>
-                  {proposals.length} Proposal(s)
-                </span>
+                <div className="proposal-count">
+                  <strong>{proposals.length}</strong>
+                  <span>Proposal(s)</span>
+                </div>
               </div>
 
               {proposals.length === 0 ? (
-                <div style={{ ...cardStyle, textAlign: 'center' }}>
+                <div className="empty-state">
+                  <div className="empty-icon">▤</div>
                   <h3>No proposals available</h3>
-                  <p style={{ color: colors.muted }}>
-                    There are currently no proposals for your account.
-                  </p>
+                  <p>There are currently no proposals for your account.</p>
                 </div>
               ) : (
-                proposals.map((p) => (
-                  <article key={p.id} style={cardStyle}>
-                    <div style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      flexWrap: 'wrap',
-                      gap: '10px',
-                    }}>
-                      <h3 style={{ margin: 0 }}>{p.title}</h3>
-                      <span style={statusStyle(p.status)}>
-                        {p.status}
-                      </span>
-                    </div>
-
-                    <p style={{
-                      color: colors.muted,
-                      fontSize: '14px',
-                      lineHeight: '1.7',
-                    }}>
-                      <strong>Date:</strong> {p.activity_date}<br />
-                      <strong>Venue:</strong> {p.venue}<br />
-                      <strong>Budget:</strong> ₱{p.budget}<br />
-                      <strong>Current Approver:</strong> {p.current_approver}
-                    </p>
-
-                    {user.role === 'org_officer' &&
-                      ['draft', 'returned'].includes(p.status) && (
-                        <button
-                          onClick={() => submitProposal(p.id)}
-                          style={buttonStyle}
-                        >
-                          Submit for Approval
-                        </button>
-                      )}
-
-                    {['adviser', 'student_affairs', 'dean'].includes(user.role) &&
-                      p.status === 'pending' && (
-                        <div style={{
-                          display: 'flex',
-                          gap: '10px',
-                          flexWrap: 'wrap',
-                        }}>
-                          <button
-                            onClick={() => decideProposal(p.id, 'approved')}
-                            style={buttonStyle}
-                          >
-                            Approve
-                          </button>
-
-                          <button
-                            onClick={() => decideProposal(p.id, 'returned')}
-                            style={{
-                              ...buttonStyle,
-                              background: '#B42318',
-                            }}
-                          >
-                            Return
-                          </button>
+                <div className="proposal-list">
+                  {proposals.map((p) => (
+                    <article key={p.id} className="proposal-card">
+                      <div className="proposal-card-top">
+                        <div>
+                          <p className="proposal-label">ACTIVITY PROPOSAL</p>
+                          <h3>{p.title}</h3>
                         </div>
-                      )}
-                  </article>
-                ))
+
+                        <span className={statusClass(p.status)}>
+                          {p.status}
+                        </span>
+                      </div>
+
+                      <div className="proposal-details">
+                        <div className="detail-item">
+                          <span className="detail-label">Date</span>
+                          <strong>{p.activity_date}</strong>
+                        </div>
+
+                        <div className="detail-item">
+                          <span className="detail-label">Venue</span>
+                          <strong>{p.venue}</strong>
+                        </div>
+
+                        <div className="detail-item">
+                          <span className="detail-label">Budget</span>
+                          <strong>₱{p.budget}</strong>
+                        </div>
+
+                        <div className="detail-item">
+                          <span className="detail-label">Current Approver</span>
+                          <strong>{p.current_approver}</strong>
+                        </div>
+                      </div>
+
+                      {user.role === 'org_officer' &&
+                        ['draft', 'returned'].includes(p.status) && (
+                          <div className="proposal-actions">
+                            <button
+                              onClick={() => submitProposal(p.id)}
+                              className="button button-primary"
+                            >
+                              Submit for Approval
+                            </button>
+                          </div>
+                        )}
+
+                      {['adviser', 'student_affairs', 'dean'].includes(user.role) &&
+                        p.status === 'pending' && (
+                          <div className="proposal-actions">
+                            <button
+                              onClick={() => decideProposal(p.id, 'approved')}
+                              className="button button-primary"
+                            >
+                              Approve
+                            </button>
+
+                            <button
+                              onClick={() => decideProposal(p.id, 'returned')}
+                              className="button button-danger"
+                            >
+                              Return
+                            </button>
+                          </div>
+                        )}
+                    </article>
+                  ))}
+                </div>
               )}
             </section>
           </>
         ) : (
-          <div style={{
-            maxWidth: '440px',
-            margin: '45px auto',
-          }}>
-            <section style={cardStyle}>
-              <div style={{ textAlign: 'center', marginBottom: '25px' }}>
-                <h2 style={{ color: colors.dark, marginBottom: '8px' }}>
-                  Welcome!
-                </h2>
-                <p style={{ color: colors.muted, fontSize: '14px' }}>
-                  Login to your PanukalaLumina account.
-                </p>
-              </div>
-
-              <form onSubmit={login}>
-                <label style={labelStyle}>Username</label>
-                <input
-                  style={inputStyle}
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Enter your username"
-                  required
-                />
-
-                <label style={labelStyle}>Password</label>
-                <input
-                  style={inputStyle}
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  required
-                />
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  style={{ ...buttonStyle, width: '100%' }}
-                >
-                  {loading ? 'Logging in...' : 'Login'}
-                </button>
-              </form>
-            </section>
-
-            <section style={cardStyle}>
-              <h3 style={{ marginTop: 0 }}>Sample Accounts</h3>
-              <p style={{ fontSize: '13px', color: colors.muted }}>
-                Use these accounts for testing.
+          <div className="login-layout">
+            <section className="login-intro">
+              <p className="eyebrow">WELCOME TO</p>
+              <h2>Panukala<span>Lumina</span></h2>
+              <p>
+                A simpler way to submit, review, and track student
+                organization activity proposals.
               </p>
-
-              {[
-                ['Org Officer', 'officer1', 'student123'],
-                ['Adviser', 'adviser1', 'student123'],
-                ['Student Affairs', 'affairs1', 'student123'],
-                ['Dean', 'dean1', 'admin123'],
-              ].map(([role, account, pass]) => (
-                <div key={account} style={{
-                  padding: '10px 0',
-                  borderBottom: `1px solid ${colors.border}`,
-                  fontSize: '13px',
-                }}>
-                  <strong>{role}</strong><br />
-                  Username: {account}<br />
-                  Password: {pass}
-                </div>
-              ))}
+              <div className="intro-decoration">
+                <span>Plan.</span>
+                <span>Submit.</span>
+                <span>Approve.</span>
+              </div>
             </section>
+
+            <div className="login-column">
+              <section className="panel login-panel">
+                <div className="login-heading">
+                  <div className="login-icon">PL</div>
+                  <h2>Welcome Back!</h2>
+                  <p>Login to your PanukalaLumina account.</p>
+                </div>
+
+                <form onSubmit={login} className="login-form">
+                  <div className="form-field">
+                    <label htmlFor="username">Username</label>
+                    <input
+                      id="username"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      placeholder="Enter your username"
+                      autoComplete="username"
+                      required
+                    />
+                  </div>
+
+                  <div className="form-field">
+                    <label htmlFor="password">Password</label>
+                    <input
+                      id="password"
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter your password"
+                      autoComplete="current-password"
+                      required
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="button button-primary login-button"
+                    disabled={loading}
+                  >
+                    {loading ? 'Logging in...' : 'Login to Account'}
+                  </button>
+                </form>
+              </section>
+
+              <section className="panel sample-panel">
+                <h3>Sample Accounts</h3>
+                <p className="sample-description">
+                  Use these accounts for testing.
+                </p>
+
+                {[
+                  ['Org Officer', 'officer1', 'student123'],
+                  ['Adviser', 'adviser1', 'student123'],
+                  ['Student Affairs', 'affairs1', 'student123'],
+                  ['Dean', 'dean1', 'admin123'],
+                ].map(([role, account, pass]) => (
+                  <div key={account} className="sample-account">
+                    <div>
+                      <strong>{role}</strong>
+                      <span>{account}</span>
+                    </div>
+                    <span className="sample-password">{pass}</span>
+                  </div>
+                ))}
+              </section>
+            </div>
           </div>
         )}
 
-        <footer style={{
-          textAlign: 'center',
-          color: colors.muted,
-          fontSize: '12px',
-          padding: '25px 0',
-        }}>
-          PanukalaLumina © 2026 | Activity Proposal Approval System
+        <footer className="app-footer">
+          <strong>PanukalaLumina</strong>
+          <span>© 2026 | Activity Proposal Approval System</span>
         </footer>
       </div>
     </main>
