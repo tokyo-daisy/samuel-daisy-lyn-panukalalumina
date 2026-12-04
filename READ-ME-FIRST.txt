@@ -1,8 +1,0 @@
-PANUKALALUMINA — IT304 ACTIVITY #5 PACK
-
-Start with ACTIVITY5-START-HERE-BISAYA-ENGLISH.md.
-Use ACTIVITY5-CHECKLIST.md to track completion.
-Use ACTIVITY5-TEST-CASES.md to test the API and workflow.
-Use PULL-REQUEST-DESCRIPTION-TEMPLATE.md when opening your PR.
-
-The original uploaded project files are included. The React App.jsx is still the Notes starter template, so Activity #5 is NOT complete yet. Follow the guide and verify all features before submission.
